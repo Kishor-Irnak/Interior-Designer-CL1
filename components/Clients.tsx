@@ -192,7 +192,7 @@ export default function Clients() {
         </div>
       </div>
 
-        {/* --- Infinite Rotating Carousel Wrapper --- */}
+      {/* --- Infinite Rotating Carousel Wrapper --- */}
       <div className="relative w-full overflow-hidden">
         {/* Side edge subtle fade gradients for smooth seamless look on mobile & desktop */}
         <div className="absolute left-0 top-0 bottom-0 w-12 sm:w-28 bg-gradient-to-r from-[#fcfbf9] via-[#fcfbf9]/80 to-transparent z-10 pointer-events-none" />

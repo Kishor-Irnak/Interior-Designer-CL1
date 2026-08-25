@@ -28,7 +28,10 @@ function CountUpNumber({
 
           const step = (timestamp: number) => {
             if (!startTimestamp) startTimestamp = timestamp;
-            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const progress = Math.min(
+              (timestamp - startTimestamp) / duration,
+              1,
+            );
             // Ease out cubic curve for smooth deceleration towards final number
             const easeOutProgress = 1 - Math.pow(1 - progress, 3);
             const currentCount = Math.floor(easeOutProgress * target);
@@ -44,7 +47,7 @@ function CountUpNumber({
           window.requestAnimationFrame(step);
         }
       },
-      { threshold: 0.2 }
+      { threshold: 0.2 },
     );
 
     observer.observe(element);
@@ -111,11 +114,11 @@ export default function About() {
           <div className="lg:col-span-7 space-y-6 lg:pt-4">
             <p className="text-[16px] sm:text-[18px] leading-[1.7] text-[#3f3f46] font-normal">
               We are a leading Corporate Interior fit out firm with over 30
-              years of experience. We specialize in General contracting, Interior
-              contracts &amp; Design-Build engagements. We have minimum dependency
-              on external resources as our in-house design and execution
-              capabilities put us in a unique position to provide seamless
-              experience to our clients.
+              years of experience. We specialize in General contracting,
+              Interior contracts &amp; Design-Build engagements. We have minimum
+              dependency on external resources as our in-house design and
+              execution capabilities put us in a unique position to provide
+              seamless experience to our clients.
             </p>
 
             <p className="text-[15px] sm:text-[17px] leading-[1.7] text-[#71717a] font-normal">
@@ -128,7 +131,10 @@ export default function About() {
             {isExpanded && (
               <div className="pt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#52525b] border-t border-zinc-200/80 animate-fadeIn space-y-4">
                 <p>
-                  With complete end-to-end management, state-of-the-art in-house capabilities, and dedicated project leaders, we ensure every corporate project is delivered on schedule with international quality standards.
+                  With complete end-to-end management, state-of-the-art in-house
+                  capabilities, and dedicated project leaders, we ensure every
+                  corporate project is delivered on schedule with international
+                  quality standards.
                 </p>
               </div>
             )}
@@ -189,5 +195,3 @@ export default function About() {
     </section>
   );
 }
-
-
