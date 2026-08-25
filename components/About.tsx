@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
 
 export default function About() {
   const galleryVideos = [
@@ -60,40 +59,22 @@ export default function About() {
         <div className="flex flex-col lg:flex-row justify-between items-start gap-10 lg:gap-12 mb-20 lg:mb-28">
           {/* Left Column: Badge & Headline */}
           <div className="w-full lg:w-[48%]">
-            <motion.div
-              initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
-              className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#18181a] text-white text-[12px] font-medium tracking-wide mb-6"
-            >
+            <div className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#18181a] text-white text-[12px] font-medium tracking-wide mb-6">
               About us
-            </motion.div>
+            </div>
 
-            <motion.h2
-              initial={{ opacity: 0, y: 22, filter: "blur(12px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-              className="text-[44px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.04] tracking-[-0.035em] text-[#111111]"
-            >
+            <h2 className="text-[44px] sm:text-[54px] lg:text-[62px] font-normal leading-[1.04] tracking-[-0.035em] text-[#111111]">
               home
               <br />
               improvement
               <br />
               specialists
-            </motion.h2>
+            </h2>
           </div>
 
           {/* Right Column: Paragraph */}
           <div className="w-full lg:w-[48%] lg:pt-10">
-            <motion.p
-              initial={{ opacity: 0, y: 18, filter: "blur(10px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-              className="text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#52525b] font-normal"
-            >
+            <p className="text-[15px] sm:text-[16px] lg:text-[17px] leading-[1.65] text-[#52525b] font-normal">
               Welcome to Refit, your trusted home improvement experts, dedicated
               to transforming homes with precision and care. With years of
               experience in building kitchens, bathrooms, garages, and more, we
@@ -101,23 +82,15 @@ export default function About() {
               customer experience. Our mission is to bring your vision to life
               while ensuring clear communication and expert guidance at every
               step. Let&apos;s create a home you&apos;ll love!
-            </motion.p>
+            </p>
           </div>
         </div>
 
         {/* --- MIDDLE ROW: STAGGERED GALLERY (VIDEOS) --- */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-24 lg:mb-32">
           {galleryVideos.map((video, idx) => (
-            <motion.div
+            <div
               key={idx}
-              initial={{ opacity: 0, y: 28, filter: "blur(12px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{
-                duration: 0.85,
-                delay: 0.15 + idx * 0.1,
-                ease: "easeOut",
-              }}
               className={`w-full h-[280px] sm:h-[380px] lg:h-[460px] rounded-[18px] sm:rounded-[22px] lg:rounded-[24px] overflow-hidden group bg-zinc-100 ${video.shiftClass}`}
             >
               <video
@@ -128,25 +101,14 @@ export default function About() {
                 playsInline
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
               />
-            </motion.div>
+            </div>
           ))}
         </div>
 
         {/* --- BOTTOM ROW: STATS --- */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 lg:gap-x-8">
-          {stats.map((stat, idx) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-              whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{
-                duration: 0.75,
-                delay: 0.1 + idx * 0.08,
-                ease: "easeOut",
-              }}
-              className="flex flex-col"
-            >
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col">
               <div className="text-[52px] sm:text-[62px] lg:text-[72px] font-light leading-none tracking-tight text-[#111111] mb-4">
                 {stat.value}
               </div>
@@ -156,7 +118,7 @@ export default function About() {
               <div className="text-[12px] sm:text-[13px] leading-[1.5] text-[#71717a] max-w-[210px] font-normal">
                 {stat.desc}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

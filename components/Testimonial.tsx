@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { motion } from "motion/react";
 
 // --- Testimonial Data ---
 const testimonials = [
@@ -150,44 +149,20 @@ export default function Testimonial() {
       <div className="max-w-[1280px] mx-auto relative z-0">
         {/* --- Header Section --- */}
         <div className="flex flex-col items-center text-center px-5 mb-10 lg:mb-16">
-          <motion.div
-            initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
-            className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#27272a] text-white text-[11px] font-medium tracking-wide mb-4 sm:mb-5"
-          >
+          <div className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#27272a] text-white text-[11px] font-medium tracking-wide mb-4 sm:mb-5">
             Testimonials
-          </motion.div>
-          <motion.h2
-            initial={{ opacity: 0, y: 22, filter: "blur(12px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-[32px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.1] tracking-[-0.03em] text-[#111111] mb-3 sm:mb-4"
-          >
+          </div>
+          <h2 className="text-[32px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.1] tracking-[-0.03em] text-[#111111] mb-3 sm:mb-4">
             Hear from our clients
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-            className="text-[14px] sm:text-[15px] text-[#52525b] font-normal tracking-[-0.01em] max-w-[460px] leading-[1.6]"
-          >
+          </h2>
+          <p className="text-[14px] sm:text-[15px] text-[#52525b] font-normal tracking-[-0.01em] max-w-[460px] leading-[1.6]">
             Hear from our happy clients about their experience working with
             Refit and the quality of our craftsmanship.
-          </motion.p>
+          </p>
         </div>
 
-        {/* --- Infinite Marquee Container with Blur Reveal --- */}
-        <motion.div
-          initial={{ opacity: 0, y: 24, filter: "blur(12px)" }}
-          whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.85, delay: 0.3, ease: "easeOut" }}
-          className="flex flex-col gap-4 sm:gap-6 w-full overflow-hidden py-1"
-        >
+        {/* --- Infinite Marquee Container --- */}
+        <div className="flex flex-col gap-4 sm:gap-6 w-full overflow-hidden py-1">
           {/* Row 1: Hardware-Accelerated Marquee Left */}
           <div className="flex w-full overflow-hidden">
             <div className="flex gap-3 sm:gap-6 w-max animate-marquee-left">
@@ -211,10 +186,8 @@ export default function Testimonial() {
               ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
 }
-
-

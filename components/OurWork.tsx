@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import React from "react";
 
 // --- Data & Content ---
 interface Project {
@@ -73,51 +72,27 @@ function ProjectCard({
   index: number;
   total: number;
 }) {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Track scroll position of this specific card container
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end start"],
-  });
-
-  // Calculate dynamic scaling as subsequent cards stack over this card
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [1, 1 - (total - index) * 0.025]
-  );
-  const opacity = useTransform(scrollYProgress, [0, 1], [1, 0.88]);
-
   const isLast = index === total - 1;
 
   return (
     <div
-      ref={containerRef}
       className={`relative w-full ${
         isLast
           ? "pb-12 lg:pb-20"
           : "min-h-[65vh] sm:min-h-[75vh] lg:min-h-[85vh]"
       }`}
     >
-      <motion.div
+      <div
         style={{
-          scale: isLast ? 1 : scale,
-          opacity: isLast ? 1 : opacity,
           top: `calc(70px + ${index * 20}px)`,
         }}
-        initial={{ opacity: 0, y: 32, filter: "blur(12px)" }}
-        whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className={`sticky rounded-[18px] lg:rounded-[24px] p-4 sm:p-7 lg:p-10 flex flex-col lg:flex-row-reverse items-stretch gap-5 sm:gap-7 lg:gap-12 shadow-[0_-8px_30px_rgba(0,0,0,0.07)] border border-black/5 transform-gpu will-change-transform ${
+        className={`sticky rounded-[18px] lg:rounded-[24px] p-4 sm:p-7 lg:p-10 flex flex-col lg:flex-row-reverse items-stretch gap-5 sm:gap-7 lg:gap-12 shadow-[0_-8px_30px_rgba(0,0,0,0.07)] border border-black/5 transform-gpu transition-all duration-500 ${
           project.theme === "light"
             ? "bg-[#eff1f5] text-[#111111]"
             : "bg-[#151517] text-white"
         }`}
       >
         {/* --- Video Section --- */}
-        {/* Rendered first in mobile flex column so full video is visible immediately upon scroll */}
         <div className="relative w-full lg:w-[45%] h-[200px] sm:h-[260px] lg:h-auto min-h-[200px] sm:min-h-[260px] flex-shrink-0 overflow-hidden rounded-[12px] sm:rounded-[14px] lg:rounded-[16px] group">
           <video
             src={project.video}
@@ -212,7 +187,7 @@ function ProjectCard({
             </div>
           </div>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }
@@ -226,37 +201,19 @@ export default function OurWork() {
       <div className="max-w-[1100px] mx-auto px-5 sm:px-8">
         {/* --- Header Section --- */}
         <div className="flex flex-col items-center text-center mb-12 lg:mb-20">
-          <motion.div
-            initial={{ opacity: 0, y: 12, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-            className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#27272a] text-white text-[11px] font-medium tracking-wide mb-5"
-          >
+          <div className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#27272a] text-white text-[11px] font-medium tracking-wide mb-5">
             Our work
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 16, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
-            className="text-[34px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.05] tracking-[-0.03em] text-[#111111] mb-4 max-w-[400px] lg:max-w-none"
-          >
+          <h2 className="text-[34px] sm:text-[42px] lg:text-[46px] font-normal leading-[1.05] tracking-[-0.03em] text-[#111111] mb-4 max-w-[400px] lg:max-w-none">
             Get inspired by our
             <br className="lg:hidden" /> work
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 14, filter: "blur(6px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-            className="text-[14px] sm:text-[15px] text-[#52525b] font-normal tracking-[-0.01em] max-w-[480px] leading-[1.6]"
-          >
+          <p className="text-[14px] sm:text-[15px] text-[#52525b] font-normal tracking-[-0.01em] max-w-[480px] leading-[1.6]">
             See how we've transformed homes with our expert craftsmanship and
             attention to detail.
-          </motion.p>
+          </p>
         </div>
 
         {/* --- Projects List (Stacked Scroll) --- */}
@@ -274,4 +231,3 @@ export default function OurWork() {
     </section>
   );
 }
-

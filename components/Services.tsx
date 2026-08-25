@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "motion/react";
 
 // --- Data & SVG Icons ---
 const servicesData = [
@@ -167,8 +166,6 @@ export default function Services() {
   const [openIndex, setOpenIndex] = useState<number>(0);
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
-  const activeService = servicesData[selectedIndex] || servicesData[0];
-
   return (
     <section
       id="services"
@@ -177,62 +174,39 @@ export default function Services() {
       <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* --- Header Section --- */}
         <div className="flex flex-col items-center text-center mb-16 lg:mb-24">
-          <motion.div
-            initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.65, delay: 0.1, ease: "easeOut" }}
-            className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#18181a] text-white text-[12px] font-medium tracking-wide mb-5"
-          >
+          <div className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#18181a] text-white text-[12px] font-medium tracking-wide mb-5">
             Services
-          </motion.div>
+          </div>
 
-          <motion.h2
-            initial={{ opacity: 0, y: 22, filter: "blur(12px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
-            className="text-[38px] sm:text-[46px] lg:text-[52px] font-normal leading-[1.08] tracking-[-0.035em] text-[#111111] mb-4"
-          >
+          <h2 className="text-[38px] sm:text-[46px] lg:text-[52px] font-normal leading-[1.08] tracking-[-0.035em] text-[#111111] mb-4">
             What we do
-          </motion.h2>
+          </h2>
 
-          <motion.p
-            initial={{ opacity: 0, y: 16, filter: "blur(10px)" }}
-            whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.8, delay: 0.35, ease: "easeOut" }}
-            className="text-[15px] sm:text-[16px] text-[#71717a] font-normal tracking-[-0.01em] max-w-[500px]"
-          >
+          <p className="text-[15px] sm:text-[16px] text-[#71717a] font-normal tracking-[-0.01em] max-w-[500px]">
             Find out which one of our services fit the needs of your project
-          </motion.p>
+          </p>
         </div>
 
         {/* --- Content Layout --- */}
         <div className="flex flex-col-reverse lg:flex-row gap-12 lg:gap-16 items-start">
           {/* Left Column: Dynamic Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98, filter: "blur(12px)" }}
-            whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 0.85, delay: 0.2, ease: "easeOut" }}
-            className="w-full lg:w-[48%] relative"
-          >
+          <div className="w-full lg:w-[48%] relative">
             <div className="w-full aspect-[4/3] sm:aspect-[4/5] lg:aspect-[4.5/5] overflow-hidden rounded-[20px] lg:rounded-[24px] bg-[#f4f4f5] group shadow-sm relative">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeService.title}
-                  src={activeService.image}
-                  alt={activeService.alt}
-                  initial={{ opacity: 0, scale: 1.03 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.45, ease: "easeInOut" }}
-                  className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 absolute inset-0"
-                />
-              </AnimatePresence>
+              {servicesData.map((service, index) => {
+                const isActive = selectedIndex === index;
+                return (
+                  <img
+                    key={service.title}
+                    src={service.image}
+                    alt={service.alt}
+                    className={`w-full h-full object-cover object-center transition-all duration-500 ease-in-out absolute inset-0 ${
+                      isActive ? "opacity-100 scale-100" : "opacity-0 scale-105"
+                    }`}
+                  />
+                );
+              })}
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Column: Accordion Options */}
           <div className="w-full lg:w-[52%] flex flex-col">
@@ -241,16 +215,8 @@ export default function Services() {
               const isSelected = selectedIndex === index;
 
               return (
-                <motion.div
+                <div
                   key={index}
-                  initial={{ opacity: 0, y: 18, filter: "blur(8px)" }}
-                  whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                  viewport={{ once: true, margin: "-40px" }}
-                  transition={{
-                    duration: 0.7,
-                    delay: 0.15 + index * 0.06,
-                    ease: "easeOut",
-                  }}
                   className={`border-b transition-colors ${
                     isSelected
                       ? "border-[#111111]/30 bg-[#111111]/[0.02]"
@@ -325,25 +291,17 @@ export default function Services() {
                     </div>
                   </button>
 
-                  {/* Accordion Content with smooth animate presence */}
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.3, ease: "easeInOut" }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-6 px-3 pr-4 sm:pr-8">
-                          <p className="text-[14px] sm:text-[15px] leading-[1.65] text-[#52525b] font-normal">
-                            {service.description}
-                          </p>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.div>
+                  {/* Accordion Content with pure CSS smooth transition */}
+                  <div
+                    className={`overflow-hidden transition-all duration-300 ease-in-out ${
+                      isOpen ? "max-h-[300px] opacity-100 pb-6 px-3" : "max-h-0 opacity-0 py-0 px-3"
+                    }`}
+                  >
+                    <p className="text-[14px] sm:text-[15px] leading-[1.65] text-[#52525b] font-normal">
+                      {service.description}
+                    </p>
+                  </div>
+                </div>
               );
             })}
           </div>
@@ -352,4 +310,3 @@ export default function Services() {
     </section>
   );
 }
-
