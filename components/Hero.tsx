@@ -172,13 +172,20 @@ export default function Hero() {
         {/* --- Top Header Navigation --- */}
         <header className="flex items-center justify-between w-full">
           {/* Logo */}
-          <div className="flex flex-col">
-            <div className="text-[#e2d6c3] text-[12px] md:text-[14px] font-bold tracking-[0.2em] uppercase">
-              Dhamu
+          <div className="flex items-center gap-3">
+            <img
+              src="/Dhamu PS - logo.png"
+              alt="Dhamu Project Solution Logo"
+              className="h-10 md:h-12 w-auto object-contain shrink-0"
+            />
+            <div className="hidden md:flex flex-col">
+              <div className="text-[#e2d6c3] text-[12px] md:text-[14px] font-bold tracking-[0.2em] uppercase">
+                Dhamu
+              </div>
+              <span className="text-[#e2d6c3]/70 text-[9px] md:text-[10px] tracking-widest uppercase font-medium -mt-0.5">
+                Project Solution
+              </span>
             </div>
-            <span className="text-[#e2d6c3]/70 text-[9px] md:text-[10px] tracking-widest uppercase font-medium -mt-0.5">
-              Project Solution
-            </span>
           </div>
 
           {/* Desktop Links */}
@@ -392,13 +399,20 @@ export default function Hero() {
       >
         {/* Drawer Header */}
         <div className="flex items-center justify-between border-b border-white/10 pb-6">
-          <div className="flex flex-col">
-            <span className="text-[#e2d6c3] text-[14px] font-bold tracking-[0.2em] uppercase">
-              Dhamu
-            </span>
-            <span className="text-[#e2d6c3]/60 text-[9px] tracking-widest uppercase font-medium">
-              Project Solution
-            </span>
+          <div className="flex items-center gap-3">
+            <img
+              src="/Dhamu PS - logo.png"
+              alt="Dhamu Project Solution Logo"
+              className="h-9 w-auto object-contain shrink-0"
+            />
+            <div className="flex flex-col">
+              <span className="text-[#e2d6c3] text-[14px] font-bold tracking-[0.2em] uppercase">
+                Dhamu
+              </span>
+              <span className="text-[#e2d6c3]/60 text-[9px] tracking-widest uppercase font-medium">
+                Project Solution
+              </span>
+            </div>
           </div>
 
           <button
