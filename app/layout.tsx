@@ -13,8 +13,35 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "dps - Home Improvement & Renovation",
-  description: "Your trusted partner for quality home improvement.",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://dhamuprojects.com"
+  ),
+  title: "Dhamu Project Solution | Architectural Sanctuary & Interior Design",
+  description:
+    "We craft spaces where light, texture, and proportion form a quiet dialogue between architecture and emotion — luxury home improvement & interior renovation.",
+  openGraph: {
+    title: "Dhamu Project Solution | Architectural Sanctuary & Interior Design",
+    description:
+      "We craft spaces where light, texture, and proportion form a quiet dialogue between architecture and emotion — luxury home improvement & interior renovation.",
+    siteName: "Dhamu Project Solution",
+    images: [
+      {
+        url: "/hero1.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Dhamu Project Solution - Architectural Sanctuary",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dhamu Project Solution | Architectural Sanctuary & Interior Design",
+    description:
+      "We craft spaces where light, texture, and proportion form a quiet dialogue between architecture and emotion.",
+    images: ["/hero1.jpg"],
+  },
 };
 
 export default function RootLayout({
