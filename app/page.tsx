@@ -8,9 +8,9 @@ export default function Home() {
   return (
     <main>
       <Hero />
+      <OurWork />
       <About />
       <Services />
-      <OurWork />
       <Testimonial />
     </main>
   );

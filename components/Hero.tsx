@@ -23,9 +23,43 @@ const heroImages = [
   },
 ];
 
+const navLinks = [
+  {
+    id: "01",
+    label: "About Us",
+    href: "#about",
+    desc: "Our story, vision & architectural philosophy",
+  },
+  {
+    id: "02",
+    label: "Services",
+    href: "#services",
+    desc: "Bespoke kitchen, bathroom & interior solutions",
+  },
+  {
+    id: "03",
+    label: "Projects",
+    href: "#projects",
+    desc: "Showcase of our finest delivered craftsmanship",
+  },
+  {
+    id: "04",
+    label: "Testimonials",
+    href: "#testimonials",
+    desc: "What our clients say about Dhamu",
+  },
+  {
+    id: "05",
+    label: "Contact Us",
+    href: "#contact",
+    desc: "Get in touch for bespoke project consultations",
+  },
+];
+
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(0);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => {
@@ -45,6 +79,32 @@ export default function Hero() {
     if (index === currentIndex) return;
     setPrevIndex(currentIndex);
     setCurrentIndex(index);
+  };
+
+  // Close menu on ESC key and prevent body scroll when menu is open
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMenuOpen(false);
+    };
+    if (isMenuOpen) {
+      document.body.style.overflow = "hidden";
+      window.addEventListener("keydown", handleKeyDown);
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isMenuOpen]);
+
+  const handleNavClick = (href: string) => {
+    setIsMenuOpen(false);
+    const targetId = href.replace("#", "");
+    const targetElement = document.getElementById(targetId);
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth" });
+    }
   };
 
   // Auto-scrolling in continuous infinite loop every 3.5 seconds
@@ -116,20 +176,57 @@ export default function Hero() {
           </div>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:block text-[#e2d6c3] text-[11px] md:text-[12px] font-medium tracking-wide opacity-90 space-x-2">
-            <span>studio</span> , <span>projects</span> , <span>expertise</span>{" "}
-            , <span>insights</span> , <span>contact</span>
+          <nav className="hidden lg:flex items-center gap-5 text-[#e2d6c3] text-[11px] md:text-[12px] font-medium tracking-widest uppercase">
+            <button
+              onClick={() => handleNavClick("#about")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              about us
+            </button>
+            <span className="opacity-40">,</span>
+            <button
+              onClick={() => handleNavClick("#services")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              services
+            </button>
+            <span className="opacity-40">,</span>
+            <button
+              onClick={() => handleNavClick("#projects")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              projects
+            </button>
+            <span className="opacity-40">,</span>
+            <button
+              onClick={() => handleNavClick("#testimonials")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              testimonials
+            </button>
+            <span className="opacity-40">,</span>
+            <button
+              onClick={() => handleNavClick("#contact")}
+              className="hover:text-white transition-colors cursor-pointer"
+            >
+              contact
+            </button>
           </nav>
 
           {/* Menu Button */}
-          <button className="flex items-center gap-2 text-[#e2d6c3] text-[11px] md:text-[12px] font-medium tracking-widest uppercase hover:opacity-80 transition-opacity">
+          <button
+            onClick={() => setIsMenuOpen(true)}
+            className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#e2d6c3]/30 bg-black/20 backdrop-blur-md text-[#e2d6c3] text-[11px] md:text-[12px] font-medium tracking-widest uppercase hover:bg-[#e2d6c3] hover:text-[#111111] transition-all transform hover:scale-105 active:scale-95 group shadow-md"
+            aria-label="Open navigation menu"
+          >
             <svg
               width="14"
               height="8"
               viewBox="0 0 14 8"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.2"
+              strokeWidth="1.4"
+              className="group-hover:stroke-current"
             >
               <path d="M0 1H14M0 7H14" />
             </svg>
@@ -269,6 +366,120 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {/* --- Right Side Slide-Over Drawer Navigation (Desktop & Mobile) --- */}
+      {/* Backdrop */}
+      <div
+        className={`fixed inset-0 bg-black/75 backdrop-blur-sm z-[99] transition-opacity duration-500 ease-in-out ${
+          isMenuOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
+        }`}
+        onClick={() => setIsMenuOpen(false)}
+      />
+
+      {/* Slide Drawer Panel */}
+      <aside
+        className={`fixed top-0 right-0 h-full w-full sm:w-[480px] md:w-[520px] bg-[#121212] border-l border-white/10 text-white z-[100] transform transition-transform duration-500 ease-out flex flex-col justify-between p-8 sm:p-12 select-none shadow-2xl overflow-y-auto ${
+          isMenuOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
+        {/* Drawer Header */}
+        <div className="flex items-center justify-between border-b border-white/10 pb-6">
+          <div className="flex flex-col">
+            <span className="text-[#e2d6c3] text-[14px] font-bold tracking-[0.2em] uppercase">
+              Dhamu
+            </span>
+            <span className="text-[#e2d6c3]/60 text-[9px] tracking-widest uppercase font-medium">
+              Project Solution
+            </span>
+          </div>
+
+          <button
+            onClick={() => setIsMenuOpen(false)}
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 text-white/80 text-[11px] font-mono tracking-wider uppercase hover:bg-white hover:text-black transition-all"
+            aria-label="Close navigation menu"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 12 12"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+            >
+              <path d="M1 1L11 11M1 11L11 1" />
+            </svg>
+            CLOSE
+          </button>
+        </div>
+
+        {/* Drawer Navigation Links */}
+        <div className="py-8 flex flex-col gap-6">
+          <span className="text-[#e2d6c3]/50 text-[10px] uppercase tracking-[0.25em] font-mono">
+            Navigation Menu
+          </span>
+          <nav className="flex flex-col gap-5">
+            {navLinks.map((link) => (
+              <button
+                key={link.id}
+                onClick={() => handleNavClick(link.href)}
+                className="group flex flex-col items-start text-left gap-1 transition-all"
+              >
+                <div className="flex items-baseline gap-4">
+                  <span className="text-[12px] font-mono text-[#e2d6c3]/50 group-hover:text-[#e2d6c3] transition-colors">
+                    {link.id}
+                  </span>
+                  <span className="text-[26px] sm:text-[32px] font-light tracking-tight text-white/90 group-hover:text-[#e2d6c3] group-hover:translate-x-2 transition-all">
+                    {link.label}
+                  </span>
+                </div>
+                <span className="text-[12px] text-white/40 pl-9 font-normal group-hover:text-white/70 transition-colors">
+                  {link.desc}
+                </span>
+              </button>
+            ))}
+          </nav>
+        </div>
+
+        {/* Drawer Footer Details */}
+        <div className="border-t border-white/10 pt-6 flex flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <span className="text-[10px] text-[#e2d6c3]/60 uppercase tracking-widest font-mono">
+              Inquiries & Consultations
+            </span>
+            <a
+              href="mailto:info@dhamuprojects.com"
+              className="text-[13px] text-white/90 hover:text-[#e2d6c3] transition-colors font-medium"
+            >
+              info@dhamuprojects.com
+            </a>
+            <span className="text-[12px] text-white/50">
+              +91 98765 43210 / +1 (800) 456-7890
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between pt-2">
+            <span className="text-[11px] text-white/40 font-mono">
+              © Dhamu Project Solution
+            </span>
+            <div className="flex gap-4 text-[11px] text-[#e2d6c3]/80 uppercase tracking-wider">
+              <button
+                onClick={() => handleNavClick("#about")}
+                className="hover:text-white transition-colors"
+              >
+                Instagram
+              </button>
+              <button
+                onClick={() => handleNavClick("#projects")}
+                className="hover:text-white transition-colors"
+              >
+                LinkedIn
+              </button>
+            </div>
+          </div>
+        </div>
+      </aside>
     </section>
   );
 }
