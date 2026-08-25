@@ -26,30 +26,36 @@ const heroImages = [
 const navLinks = [
   {
     id: "01",
-    label: "About Us",
-    href: "#about",
-    desc: "Our story, vision & architectural philosophy",
-  },
-  {
-    id: "02",
-    label: "Services",
-    href: "#services",
-    desc: "Bespoke kitchen, bathroom & interior solutions",
-  },
-  {
-    id: "03",
     label: "Projects",
     href: "#projects",
     desc: "Showcase of our finest delivered craftsmanship",
   },
   {
+    id: "02",
+    label: "Our Clients",
+    href: "#clients",
+    desc: "Trusted by industry leaders & partners",
+  },
+  {
+    id: "03",
+    label: "About Us",
+    href: "#about",
+    desc: "Our story, vision & architectural philosophy",
+  },
+  {
     id: "04",
+    label: "Services",
+    href: "#services",
+    desc: "Bespoke kitchen, bathroom & interior solutions",
+  },
+  {
+    id: "05",
     label: "Testimonials",
     href: "#testimonials",
     desc: "What our clients say about Dhamu",
   },
   {
-    id: "05",
+    id: "06",
     label: "Contact Us",
     href: "#contact",
     desc: "Get in touch for bespoke project consultations",
