@@ -26,9 +26,11 @@ export const metadata: Metadata = {
     siteName: "Dhamu Project Solution",
     images: [
       {
-        url: "/hero1.jpg",
+        url: "/og-image.jpg",
+        secureUrl: "/og-image.jpg",
         width: 1200,
         height: 630,
+        type: "image/jpeg",
         alt: "Dhamu Project Solution - Architectural Sanctuary",
       },
     ],
@@ -40,7 +42,7 @@ export const metadata: Metadata = {
     title: "Dhamu Project Solution | Architectural Sanctuary & Interior Design",
     description:
       "We craft spaces where light, texture, and proportion form a quiet dialogue between architecture and emotion.",
-    images: ["/hero1.jpg"],
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -51,6 +53,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+      <head>
+        <link rel="image_src" href="/og-image.jpg" />
+        <meta property="og:image" content="/og-image.jpg" />
+        <meta property="og:image:secure_url" content="/og-image.jpg" />
+        <meta property="og:image:type" content="image/jpeg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+      </head>
       <body
         className={`${geistSans.className} font-sans antialiased bg-[#0a0a0a] text-white`}
         suppressHydrationWarning
@@ -60,4 +70,3 @@ export default function RootLayout({
     </html>
   );
 }
-
