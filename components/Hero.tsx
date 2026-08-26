@@ -179,48 +179,48 @@ export default function Hero() {
               className="h-10 md:h-12 w-auto object-contain shrink-0"
             />
             <div className="hidden md:flex flex-col">
-              <div className="text-[#e2d6c3] text-[12px] md:text-[14px] font-bold tracking-[0.2em] uppercase">
+              <div className="text-white text-[13px] md:text-[15px] font-bold tracking-[0.2em] uppercase">
                 Dhamu
               </div>
-              <span className="text-[#e2d6c3]/70 text-[9px] md:text-[10px] tracking-widest uppercase font-medium -mt-0.5">
+              <span className="text-white/90 text-[9.5px] md:text-[10.5px] tracking-widest uppercase font-medium -mt-0.5">
                 Project Solution
               </span>
             </div>
           </div>
 
           {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-5 text-[#e2d6c3] text-[11px] md:text-[12px] font-medium tracking-widest uppercase">
+          <nav className="hidden lg:flex items-center gap-5 text-white text-[12px] md:text-[13px] font-semibold tracking-widest uppercase">
             <button
               onClick={() => handleNavClick("#about")}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white/70 transition-colors cursor-pointer"
             >
               about us
             </button>
-            <span className="opacity-40">,</span>
+            <span className="text-white/50">,</span>
             <button
               onClick={() => handleNavClick("#services")}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white/70 transition-colors cursor-pointer"
             >
               services
             </button>
-            <span className="opacity-40">,</span>
+            <span className="text-white/50">,</span>
             <button
               onClick={() => handleNavClick("#projects")}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white/70 transition-colors cursor-pointer"
             >
               projects
             </button>
-            <span className="opacity-40">,</span>
+            <span className="text-white/50">,</span>
             <button
               onClick={() => handleNavClick("#testimonials")}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white/70 transition-colors cursor-pointer"
             >
               testimonials
             </button>
-            <span className="opacity-40">,</span>
+            <span className="text-white/50">,</span>
             <button
               onClick={() => handleNavClick("#contact")}
-              className="hover:text-white transition-colors cursor-pointer"
+              className="hover:text-white/70 transition-colors cursor-pointer"
             >
               contact
             </button>
@@ -229,7 +229,7 @@ export default function Hero() {
           {/* Menu Button */}
           <button
             onClick={() => setIsMenuOpen(true)}
-            className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-[#e2d6c3]/30 bg-black/20 backdrop-blur-md text-[#e2d6c3] text-[11px] md:text-[12px] font-medium tracking-widest uppercase hover:bg-[#e2d6c3] hover:text-[#111111] transition-all transform hover:scale-105 active:scale-95 group shadow-md"
+            className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/40 bg-black/30 backdrop-blur-md text-white text-[11px] md:text-[12px] font-bold tracking-widest uppercase hover:bg-white hover:text-[#111111] transition-all transform hover:scale-105 active:scale-95 group shadow-md"
             aria-label="Open navigation menu"
           >
             <svg
@@ -238,7 +238,7 @@ export default function Hero() {
               viewBox="0 0 14 8"
               fill="none"
               stroke="currentColor"
-              strokeWidth="1.4"
+              strokeWidth="1.6"
               className="group-hover:stroke-current"
             >
               <path d="M0 1H14M0 7H14" />
@@ -286,13 +286,13 @@ export default function Hero() {
         {/* --- Bottom Footer Controls & Infinite Loop Navigation Indicator --- */}
         <div className="w-full pb-2 md:pb-0 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <span className="text-white/70 text-[10px] tracking-[0.2em] font-medium uppercase">
+            <span className="text-white/80 text-[10px] tracking-[0.2em] font-medium uppercase">
               [Scroll Down]
             </span>
-            <span className="hidden sm:inline-block text-white/30 text-[10px]">
+            <span className="hidden sm:inline-block text-white/40 text-[10px]">
               |
             </span>
-            <span className="text-[#e2d6c3]/80 text-[11px] tracking-wider font-light">
+            <span className="text-white text-[11px] tracking-wider font-medium">
               {heroImages[currentIndex].caption}
             </span>
           </div>
@@ -315,7 +315,7 @@ export default function Hero() {
                         className={`text-[11px] font-mono transition-colors ${
                           isActive
                             ? "text-white font-semibold"
-                            : "text-white/40 group-hover:text-white/70"
+                            : "text-white/50 group-hover:text-white"
                         }`}
                       >
                         {img.id}
@@ -323,9 +323,9 @@ export default function Hero() {
                     </div>
 
                     {/* Progress Bar Line */}
-                    <div className="w-10 md:w-12 h-[2px] bg-white/20 rounded-full overflow-hidden relative">
+                    <div className="w-10 md:w-12 h-[2px] bg-white/30 rounded-full overflow-hidden relative">
                       <div
-                        className={`h-full bg-[#e2d6c3] transition-all ${
+                        className={`h-full bg-white transition-all ${
                           isActive
                             ? "w-full duration-[3500ms] ease-linear"
                             : "w-0 duration-0"
@@ -341,7 +341,7 @@ export default function Hero() {
             <div className="flex items-center gap-2">
               <button
                 onClick={prevSlide}
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-white/60 hover:bg-white/10 transition-all active:scale-95"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all active:scale-95"
                 aria-label="Previous slide"
               >
                 <svg
@@ -359,7 +359,7 @@ export default function Hero() {
               </button>
               <button
                 onClick={nextSlide}
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center text-white/80 hover:text-white hover:border-white/60 hover:bg-white/10 transition-all active:scale-95"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all active:scale-95"
                 aria-label="Next slide"
               >
                 <svg
@@ -406,10 +406,10 @@ export default function Hero() {
               className="h-9 w-auto object-contain shrink-0"
             />
             <div className="flex flex-col">
-              <span className="text-[#e2d6c3] text-[14px] font-bold tracking-[0.2em] uppercase">
+              <span className="text-white text-[14px] font-bold tracking-[0.2em] uppercase">
                 Dhamu
               </span>
-              <span className="text-[#e2d6c3]/60 text-[9px] tracking-widest uppercase font-medium">
+              <span className="text-white/80 text-[9px] tracking-widest uppercase font-medium">
                 Project Solution
               </span>
             </div>
@@ -417,7 +417,7 @@ export default function Hero() {
 
           <button
             onClick={() => setIsMenuOpen(false)}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/20 text-white/80 text-[11px] font-mono tracking-wider uppercase hover:bg-white hover:text-black transition-all"
+            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/30 text-white text-[11px] font-mono font-semibold tracking-wider uppercase hover:bg-white hover:text-black transition-all"
             aria-label="Close navigation menu"
           >
             <svg
@@ -436,7 +436,7 @@ export default function Hero() {
 
         {/* Drawer Navigation Links */}
         <div className="py-8 flex flex-col gap-6">
-          <span className="text-[#e2d6c3]/50 text-[10px] uppercase tracking-[0.25em] font-mono">
+          <span className="text-white/70 text-[10px] uppercase tracking-[0.25em] font-mono font-semibold">
             Navigation Menu
           </span>
           <nav className="flex flex-col gap-5">
@@ -447,14 +447,14 @@ export default function Hero() {
                 className="group flex flex-col items-start text-left gap-1 transition-all"
               >
                 <div className="flex items-baseline gap-4">
-                  <span className="text-[12px] font-mono text-[#e2d6c3]/50 group-hover:text-[#e2d6c3] transition-colors">
+                  <span className="text-[12px] font-mono text-white/60 group-hover:text-white transition-colors">
                     {link.id}
                   </span>
-                  <span className="text-[26px] sm:text-[32px] font-light tracking-tight text-white/90 group-hover:text-[#e2d6c3] group-hover:translate-x-2 transition-all">
+                  <span className="text-[26px] sm:text-[32px] font-medium tracking-tight text-white group-hover:translate-x-2 transition-all">
                     {link.label}
                   </span>
                 </div>
-                <span className="text-[12px] text-white/40 pl-9 font-normal group-hover:text-white/70 transition-colors">
+                <span className="text-[12px] text-white/60 pl-9 font-normal group-hover:text-white/90 transition-colors">
                   {link.desc}
                 </span>
               </button>
@@ -465,34 +465,34 @@ export default function Hero() {
         {/* Drawer Footer Details */}
         <div className="border-t border-white/10 pt-6 flex flex-col gap-4">
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] text-[#e2d6c3]/60 uppercase tracking-widest font-mono">
+            <span className="text-[10px] text-white/70 uppercase tracking-widest font-mono font-medium">
               Inquiries & Consultations
             </span>
             <a
               href="mailto:info@dhamuprojects.com"
-              className="text-[13px] text-white/90 hover:text-[#e2d6c3] transition-colors font-medium"
+              className="text-[13px] text-white hover:underline transition-colors font-medium"
             >
               info@dhamuprojects.com
             </a>
-            <span className="text-[12px] text-white/50">
+            <span className="text-[12px] text-white/70">
               +91 98765 43210 / +1 (800) 456-7890
             </span>
           </div>
 
           <div className="flex items-center justify-between pt-2">
-            <span className="text-[11px] text-white/40 font-mono">
+            <span className="text-[11px] text-white/50 font-mono">
               © Dhamu Project Solution
             </span>
-            <div className="flex gap-4 text-[11px] text-[#e2d6c3]/80 uppercase tracking-wider">
+            <div className="flex gap-4 text-[11px] text-white font-medium uppercase tracking-wider">
               <button
                 onClick={() => handleNavClick("#about")}
-                className="hover:text-white transition-colors"
+                className="hover:text-white/70 transition-colors"
               >
                 Instagram
               </button>
               <button
                 onClick={() => handleNavClick("#projects")}
-                className="hover:text-white transition-colors"
+                className="hover:text-white/70 transition-colors"
               >
                 LinkedIn
               </button>
