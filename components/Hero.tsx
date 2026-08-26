@@ -23,49 +23,9 @@ const heroImages = [
   },
 ];
 
-const navLinks = [
-  {
-    id: "01",
-    label: "Projects",
-    href: "#projects",
-    desc: "Showcase of our finest delivered craftsmanship",
-  },
-  {
-    id: "02",
-    label: "Our Clients",
-    href: "#clients",
-    desc: "Trusted by industry leaders & partners",
-  },
-  {
-    id: "03",
-    label: "About Us",
-    href: "#about",
-    desc: "Our story, vision & architectural philosophy",
-  },
-  {
-    id: "04",
-    label: "Services",
-    href: "#services",
-    desc: "Bespoke kitchen, bathroom & interior solutions",
-  },
-  {
-    id: "05",
-    label: "Testimonials",
-    href: "#testimonials",
-    desc: "What our clients say about Dhamu",
-  },
-  {
-    id: "06",
-    label: "Contact Us",
-    href: "#contact",
-    desc: "Get in touch for bespoke project consultations",
-  },
-];
-
 export default function Hero() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [prevIndex, setPrevIndex] = useState(0);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => {
@@ -87,33 +47,14 @@ export default function Hero() {
     setCurrentIndex(index);
   };
 
-  // Close menu on ESC key and prevent body scroll when menu is open
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setIsMenuOpen(false);
-    };
-    if (isMenuOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isMenuOpen]);
-
-  const handleNavClick = (href: string) => {
-    setIsMenuOpen(false);
-    const targetId = href.replace("#", "");
-    const targetElement = document.getElementById(targetId);
+  const scrollToProjects = () => {
+    const targetElement = document.getElementById("projects");
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
     }
   };
 
-  // Auto-scrolling in continuous infinite loop every 3.5 seconds
+  // Auto-scrolling carousel every 3.5 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       nextSlide();
@@ -124,6 +65,7 @@ export default function Hero() {
 
   return (
     <section
+      id="home"
       className="relative w-full h-[100dvh] min-h-[600px] overflow-hidden font-sans bg-[#121212] select-none"
     >
       {/* Background Image Carousel with Seamless Crossfade */}
@@ -168,102 +110,30 @@ export default function Hero() {
       </div>
 
       {/* Main Content Wrapper */}
-      <div className="relative z-20 w-full h-full flex flex-col justify-between px-6 md:px-12 py-8 md:py-10">
-        {/* --- Top Header Navigation --- */}
-        <header className="flex items-center justify-between w-full">
-          {/* Logo */}
-          <div className="flex items-center gap-3">
-            <img
-              src="/Dhamu PS - logo.png"
-              alt="Dhamu Project Solution Logo"
-              className="h-10 md:h-12 w-auto object-contain shrink-0"
-            />
-            <div className="hidden md:flex flex-col">
-              <div className="text-white text-[13px] md:text-[15px] font-bold tracking-[0.2em] uppercase">
-                Dhamu
-              </div>
-              <span className="text-white/90 text-[9.5px] md:text-[10.5px] tracking-widest uppercase font-medium -mt-0.5">
-                Project Solution
-              </span>
-            </div>
-          </div>
-
-          {/* Desktop Links */}
-          <nav className="hidden lg:flex items-center gap-5 text-white text-[12px] md:text-[13px] font-semibold tracking-widest uppercase">
-            <button
-              onClick={() => handleNavClick("#about")}
-              className="hover:text-white/70 transition-colors cursor-pointer"
-            >
-              about us
-            </button>
-            <span className="text-white/50">,</span>
-            <button
-              onClick={() => handleNavClick("#services")}
-              className="hover:text-white/70 transition-colors cursor-pointer"
-            >
-              services
-            </button>
-            <span className="text-white/50">,</span>
-            <button
-              onClick={() => handleNavClick("#projects")}
-              className="hover:text-white/70 transition-colors cursor-pointer"
-            >
-              projects
-            </button>
-            <span className="text-white/50">,</span>
-            <button
-              onClick={() => handleNavClick("#testimonials")}
-              className="hover:text-white/70 transition-colors cursor-pointer"
-            >
-              testimonials
-            </button>
-            <span className="text-white/50">,</span>
-            <button
-              onClick={() => handleNavClick("#contact")}
-              className="hover:text-white/70 transition-colors cursor-pointer"
-            >
-              contact
-            </button>
-          </nav>
-
-          {/* Menu Button */}
-          <button
-            onClick={() => setIsMenuOpen(true)}
-            className="flex items-center gap-2.5 px-4 py-2 rounded-full border border-white/40 bg-black/30 backdrop-blur-md text-white text-[11px] md:text-[12px] font-bold tracking-widest uppercase hover:bg-white hover:text-[#111111] transition-all transform hover:scale-105 active:scale-95 group shadow-md"
-            aria-label="Open navigation menu"
-          >
-            <svg
-              width="14"
-              height="8"
-              viewBox="0 0 14 8"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-              className="group-hover:stroke-current"
-            >
-              <path d="M0 1H14M0 7H14" />
-            </svg>
-            MENU
-          </button>
-        </header>
+      <div className="relative z-20 w-full h-full flex flex-col justify-between px-6 md:px-12 pt-24 sm:pt-28 md:pt-32 pb-8 md:pb-10 max-w-[1600px] mx-auto">
+        {/* Top spacer to balance flex distribution below fixed navbar */}
+        <div className="hidden sm:block h-2 w-full" aria-hidden="true" />
 
         {/* --- Center Content Area --- */}
-        <div className="w-full flex-1 flex flex-col justify-center pt-10">
+        <div className="w-full flex-1 flex flex-col justify-center">
           {/* Headline */}
-          <h1 className="text-white text-[42px] leading-[1.05] sm:text-[56px] lg:text-[72px] lg:leading-[1.1] font-medium tracking-[-0.02em] max-w-[850px] mb-6 lg:mb-10">
+          <h1 className="text-white text-[38px] leading-[1.08] sm:text-[56px] lg:text-[72px] lg:leading-[1.1] font-medium tracking-[-0.02em] max-w-[850px] mb-6 lg:mb-10">
             Harmony shaped by light,
             <br className="hidden sm:block" /> material, and space.
           </h1>
 
           {/* Subheadline and CTA Button Container */}
-          <div className="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-10 lg:gap-0">
-            <p className="text-white/90 text-[15px] sm:text-[16px] leading-[1.6] max-w-[500px] font-normal backdrop-blur-[2px] bg-black/10 p-2 rounded-lg lg:bg-transparent lg:p-0">
+          <div className="w-full flex flex-col lg:flex-row lg:items-end justify-between gap-8 lg:gap-0">
+            <p className="text-white/90 text-[14px] sm:text-[16px] leading-[1.6] max-w-[500px] font-normal backdrop-blur-[2px] bg-black/10 p-2 rounded-lg lg:bg-transparent lg:p-0">
               We craft spaces where light, texture, and proportion form a quiet
               dialogue between architecture and emotion — timeless, balanced,
               and deeply human.
             </p>
 
-            <button className="inline-flex w-fit items-center justify-center gap-3 px-7 py-3.5 bg-white rounded-full text-[#111111] text-[11px] font-bold uppercase tracking-[0.08em] hover:bg-gray-100 transition-all transform hover:scale-105 active:scale-95 group shadow-lg">
+            <button
+              onClick={scrollToProjects}
+              className="inline-flex w-fit items-center justify-center gap-3 px-7 py-3.5 bg-white rounded-full text-[#111111] text-[11px] font-bold uppercase tracking-[0.08em] hover:bg-gray-100 transition-all transform hover:scale-105 active:scale-95 group shadow-lg cursor-pointer"
+            >
               Explore our projects
               <svg
                 width="14"
@@ -307,7 +177,7 @@ export default function Hero() {
                   <button
                     key={img.id}
                     onClick={() => goToSlide(index)}
-                    className="flex flex-col items-center gap-1 group py-2"
+                    className="flex flex-col items-center gap-1 group py-2 cursor-pointer"
                     aria-label={`Go to slide ${index + 1}`}
                   >
                     <div className="flex items-center gap-2">
@@ -341,7 +211,7 @@ export default function Hero() {
             <div className="flex items-center gap-2">
               <button
                 onClick={prevSlide}
-                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all active:scale-95"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all active:scale-95 cursor-pointer"
                 aria-label="Previous slide"
               >
                 <svg
@@ -359,7 +229,7 @@ export default function Hero() {
               </button>
               <button
                 onClick={nextSlide}
-                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all active:scale-95"
+                className="w-9 h-9 rounded-full border border-white/30 flex items-center justify-center text-white hover:border-white hover:bg-white/10 transition-all active:scale-95 cursor-pointer"
                 aria-label="Next slide"
               >
                 <svg
@@ -379,127 +249,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      {/* --- Right Side Slide-Over Drawer Navigation (Desktop & Mobile) --- */}
-      {/* Backdrop */}
-      <div
-        className={`fixed inset-0 bg-black/75 backdrop-blur-sm z-[99] transition-opacity duration-500 ease-in-out ${
-          isMenuOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
-        }`}
-        onClick={() => setIsMenuOpen(false)}
-      />
-
-      {/* Slide Drawer Panel */}
-      <aside
-        className={`fixed top-0 right-0 h-full w-full sm:w-[480px] md:w-[520px] bg-[#121212] border-l border-white/10 text-white z-[100] transform transition-transform duration-500 ease-out flex flex-col justify-between p-8 sm:p-12 select-none shadow-2xl overflow-y-auto ${
-          isMenuOpen ? "translate-x-0" : "translate-x-full"
-        }`}
-      >
-        {/* Drawer Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-6">
-          <div className="flex items-center gap-3">
-            <img
-              src="/Dhamu PS - logo.png"
-              alt="Dhamu Project Solution Logo"
-              className="h-9 w-auto object-contain shrink-0"
-            />
-            <div className="flex flex-col">
-              <span className="text-white text-[14px] font-bold tracking-[0.2em] uppercase">
-                Dhamu
-              </span>
-              <span className="text-white/80 text-[9px] tracking-widest uppercase font-medium">
-                Project Solution
-              </span>
-            </div>
-          </div>
-
-          <button
-            onClick={() => setIsMenuOpen(false)}
-            className="flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/30 text-white text-[11px] font-mono font-semibold tracking-wider uppercase hover:bg-white hover:text-black transition-all"
-            aria-label="Close navigation menu"
-          >
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 12 12"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.8"
-            >
-              <path d="M1 1L11 11M1 11L11 1" />
-            </svg>
-            CLOSE
-          </button>
-        </div>
-
-        {/* Drawer Navigation Links */}
-        <div className="py-8 flex flex-col gap-6">
-          <span className="text-white/70 text-[10px] uppercase tracking-[0.25em] font-mono font-semibold">
-            Navigation Menu
-          </span>
-          <nav className="flex flex-col gap-5">
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleNavClick(link.href)}
-                className="group flex flex-col items-start text-left gap-1 transition-all"
-              >
-                <div className="flex items-baseline gap-4">
-                  <span className="text-[12px] font-mono text-white/60 group-hover:text-white transition-colors">
-                    {link.id}
-                  </span>
-                  <span className="text-[26px] sm:text-[32px] font-medium tracking-tight text-white group-hover:translate-x-2 transition-all">
-                    {link.label}
-                  </span>
-                </div>
-                <span className="text-[12px] text-white/60 pl-9 font-normal group-hover:text-white/90 transition-colors">
-                  {link.desc}
-                </span>
-              </button>
-            ))}
-          </nav>
-        </div>
-
-        {/* Drawer Footer Details */}
-        <div className="border-t border-white/10 pt-6 flex flex-col gap-4">
-          <div className="flex flex-col gap-1">
-            <span className="text-[10px] text-white/70 uppercase tracking-widest font-mono font-medium">
-              Inquiries & Consultations
-            </span>
-            <a
-              href="mailto:info@dhamuprojects.com"
-              className="text-[13px] text-white hover:underline transition-colors font-medium"
-            >
-              info@dhamuprojects.com
-            </a>
-            <span className="text-[12px] text-white/70">
-              +91 98765 43210 / +1 (800) 456-7890
-            </span>
-          </div>
-
-          <div className="flex items-center justify-between pt-2">
-            <span className="text-[11px] text-white/50 font-mono">
-              © Dhamu Project Solution
-            </span>
-            <div className="flex gap-4 text-[11px] text-white font-medium uppercase tracking-wider">
-              <button
-                onClick={() => handleNavClick("#about")}
-                className="hover:text-white/70 transition-colors"
-              >
-                Instagram
-              </button>
-              <button
-                onClick={() => handleNavClick("#projects")}
-                className="hover:text-white/70 transition-colors"
-              >
-                LinkedIn
-              </button>
-            </div>
-          </div>
-        </div>
-      </aside>
     </section>
   );
 }
