@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { smoothScrollTo } from "@/lib/lenis";
 
 const navLinks = [
   { id: "home", label: "Home", number: "01", desc: "Back to top overview" },
@@ -70,12 +71,7 @@ export default function Navbar() {
 
   const scrollToSection = (id: string) => {
     setIsMenuOpen(false);
-    const targetElement = document.getElementById(id);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    } else if (id === "home") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    smoothScrollTo(`#${id}`);
   };
 
   return (

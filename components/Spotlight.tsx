@@ -12,7 +12,7 @@ export default function Spotlight() {
   return (
     <section className="relative w-full overflow-hidden bg-white select-none pt-12 sm:pt-16 lg:pt-20 border-t border-black/5">
       {/* Content Container */}
-      <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 w-full mb-0 sm:mb-2">
+      <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 w-full mb-0 sm:mb-2 framer-reveal">
         <div className="max-w-[680px]">
           {/* Spotlight Badge */}
           <span className="text-[#8c7a6b] text-[12px] sm:text-[13px] font-mono font-semibold tracking-widest mb-3 block uppercase">

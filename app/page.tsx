@@ -1,3 +1,4 @@
+import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import OurWork from "@/components/OurWork";
@@ -9,15 +10,17 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main>
-      <Navbar />
-      <Hero />
-      <OurWork />
-      <Clients />
-      <About />
-      <Spotlight />
-      <Testimonial />
-      <Footer />
-    </main>
+    <SmoothScroll>
+      <main className="relative bg-[#0a0a0a] min-h-screen">
+        <Navbar />
+        <Hero />
+        <OurWork />
+        <Clients />
+        <About />
+        <Spotlight />
+        <Testimonial />
+        <Footer />
+      </main>
+    </SmoothScroll>
   );
 }

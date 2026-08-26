@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
+import { smoothScrollTo } from "@/lib/lenis";
 
 const heroImages = [
   {
@@ -48,10 +49,7 @@ export default function Hero() {
   };
 
   const scrollToProjects = () => {
-    const targetElement = document.getElementById("projects");
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    }
+    smoothScrollTo("#projects");
   };
 
   // Auto-scrolling carousel every 3.5 seconds

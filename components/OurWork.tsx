@@ -46,7 +46,7 @@ export default function OurWork() {
     >
       <div className="max-w-[1280px] mx-auto">
         {/* --- Header --- */}
-        <div className="flex flex-col items-start mb-8 sm:mb-12 lg:mb-16">
+        <div className="flex flex-col items-start mb-8 sm:mb-12 lg:mb-16 framer-reveal">
           <span className="text-[#8c7a6b] text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase mb-1.5 font-semibold">
             [ LATEST WORK ]
           </span>
@@ -57,10 +57,10 @@ export default function OurWork() {
 
         {/* --- Work Grid (Optimized for Phone & Desktop) --- */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          {works.map((work) => (
+          {works.map((work, idx) => (
             <div
               key={work.id}
-              className="group relative h-[260px] sm:h-[340px] md:h-[380px] lg:h-[400px] rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-black/10 transition-all duration-300 hover:border-black/25 hover:shadow-2xl active:scale-[0.98] cursor-pointer"
+              className={`framer-reveal framer-reveal-stagger-${(idx % 3) + 1} group relative h-[260px] sm:h-[340px] md:h-[380px] lg:h-[400px] rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-black/10 transition-all duration-300 hover:border-black/25 hover:shadow-2xl active:scale-[0.98] cursor-pointer`}
             >
               {/* Image */}
               <img

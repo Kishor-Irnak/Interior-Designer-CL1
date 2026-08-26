@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { smoothScrollTo } from "@/lib/lenis";
 import {
   MapPin,
   Phone,
@@ -16,17 +17,11 @@ import {
 
 export default function Footer() {
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollTo(0, { duration: 1.5 });
   };
 
   const handleNavClick = (href: string) => {
-    const targetId = href.replace("#", "");
-    const targetElement = document.getElementById(targetId);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: "smooth" });
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    smoothScrollTo(href);
   };
 
   return (
@@ -37,7 +32,7 @@ export default function Footer() {
       {/* --- Main Content Container --- */}
       <div className="relative z-10 max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16 pt-16 sm:pt-20 lg:pt-24 pb-[130px] sm:pb-[170px] lg:pb-[210px]">
         {/* --- Top Header Section (Matches OurWork / Clients / Testimonial Vibe) --- */}
-        <div className="flex flex-col items-start mb-12 sm:mb-16">
+        <div className="flex flex-col items-start mb-12 sm:mb-16 framer-reveal">
           <span className="text-[#8c7a6b] text-[11px] font-mono tracking-[0.25em] uppercase mb-2 font-semibold">
             [ GET IN TOUCH ]
           </span>
@@ -49,10 +44,10 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* --- 4-Column Navigation & Info Grid --- */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 sm:pb-12 border-b border-black/5">
-          {/* Col 1: Brand & Contact Info (4 cols) */}
-          <div className="lg:col-span-4 flex flex-col">
+        {/* --- 3-Column Navigation & Info Grid --- */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12 pb-10 sm:pb-12 border-b border-black/5 framer-reveal framer-reveal-stagger-1">
+          {/* Col 1: Brand & Contact Info (5 cols) */}
+          <div className="lg:col-span-5 flex flex-col">
             {/* Logo & Brand Header */}
             <div className="flex items-center gap-3 mb-4">
               <img
@@ -70,7 +65,7 @@ export default function Footer() {
               </div>
             </div>
 
-            <p className="text-[#52525b] text-[13px] sm:text-[13.5px] leading-[1.65] font-normal mb-6 max-w-[340px]">
+            <p className="text-[#52525b] text-[13px] sm:text-[13.5px] leading-[1.65] font-normal mb-6 max-w-[360px]">
               Delivering inspired spaces through General Contracting, Corporate Interior fit-outs, and Bespoke Design-Build executions.
             </p>
 
@@ -103,8 +98,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Col 2: Quick Links (2 cols) */}
-          <div className="lg:col-span-2">
+          {/* Col 2: Quick Links (3 cols) */}
+          <div className="lg:col-span-3">
             <h4 className="text-[#8c7a6b] text-[11px] font-mono tracking-[0.25em] uppercase font-semibold mb-4">
               [ NAVIGATION ]
             </h4>
@@ -132,35 +127,8 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Col 3: Services & Solutions (3 cols) */}
-          <div className="lg:col-span-3">
-            <h4 className="text-[#8c7a6b] text-[11px] font-mono tracking-[0.25em] uppercase font-semibold mb-4">
-              [ EXPERTISE ]
-            </h4>
-            <ul className="space-y-2.5 text-[13.5px] text-[#52525b]">
-              <li className="hover:text-[#111111] transition-colors cursor-default">
-                Corporate Interior Fit-outs
-              </li>
-              <li className="hover:text-[#111111] transition-colors cursor-default">
-                Modular Kitchen Design &amp; Refits
-              </li>
-              <li className="hover:text-[#111111] transition-colors cursor-default">
-                Master Bathroom Renovation
-              </li>
-              <li className="hover:text-[#111111] transition-colors cursor-default">
-                General Contracting &amp; Turnkey
-              </li>
-              <li className="hover:text-[#111111] transition-colors cursor-default">
-                Architectural Spatial Planning
-              </li>
-              <li className="hover:text-[#111111] transition-colors cursor-default">
-                Luxury Villa &amp; Penthouse Interiors
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Google Maps & Socials (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col">
+          {/* Col 3: Google Maps & Socials (4 cols) */}
+          <div className="lg:col-span-4 flex flex-col">
             {/* Header */}
             <div className="flex items-center justify-between mb-3">
               <h4 className="text-[#8c7a6b] text-[11px] font-mono tracking-[0.25em] uppercase font-semibold flex items-center gap-1.5">

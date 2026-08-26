@@ -133,7 +133,7 @@ export default function Testimonial() {
     >
       <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header Section */}
-        <div className="flex flex-col items-center text-center mb-10 sm:mb-14">
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-14 framer-reveal">
           <div className="inline-flex items-center justify-center px-3.5 py-1 rounded-full bg-[#27272a] text-white text-[11px] font-medium tracking-wide mb-3 sm:mb-4">
             Testimonials
           </div>
@@ -147,7 +147,7 @@ export default function Testimonial() {
 
         {/* Single Card Showcase Container */}
         <div
-          className="max-w-[720px] mx-auto relative px-2 sm:px-6"
+          className="max-w-[720px] mx-auto relative px-2 sm:px-6 framer-reveal framer-reveal-stagger-1"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={handleTouchStart}

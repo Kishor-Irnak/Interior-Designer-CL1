@@ -97,7 +97,7 @@ export default function About() {
     >
       <div className="max-w-[1280px] mx-auto px-6 sm:px-10 lg:px-16">
         {/* --- TOP ROW: OVERVIEW & DELIVERING INSPIRED SPACES --- */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16 lg:mb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start mb-16 lg:mb-24 framer-reveal">
           {/* Left Column: Badge & Main Title */}
           <div className="lg:col-span-5">
             <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#18181a] text-white text-[12px] font-medium tracking-wider uppercase mb-6 shadow-sm">
@@ -171,7 +171,7 @@ export default function About() {
             {stats.map((stat, idx) => (
               <div
                 key={idx}
-                className="p-8 rounded-2xl bg-zinc-50 border border-zinc-200/60 hover:border-zinc-300 hover:bg-zinc-100/60 transition-all duration-300 flex flex-col justify-between group"
+                className={`framer-reveal framer-reveal-stagger-${idx + 1} p-8 rounded-2xl bg-zinc-50 border border-zinc-200/60 hover:border-zinc-300 hover:bg-zinc-100/60 transition-all duration-300 flex flex-col justify-between group`}
               >
                 <div>
                   <div className="text-[44px] sm:text-[50px] lg:text-[56px] font-light leading-none tracking-tight text-[#111111] mb-3 group-hover:text-amber-800 transition-colors">
