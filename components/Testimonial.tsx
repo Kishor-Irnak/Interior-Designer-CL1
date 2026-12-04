@@ -10,7 +10,7 @@ const testimonials = [
     text: "The team did an incredible job on our modular kitchen refit. The craftsmanship was top-notch, and the team was extremely professional from start to finish. Highly recommended!",
     author: "Priya Sharma",
     role: "Homeowner",
-    location: "Mumbai",
+    location: "Pune",
     avatar:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80",
     project: "Modular Kitchen Refit",
@@ -83,7 +83,9 @@ export default function Testimonial() {
   const handlePrev = useCallback(() => {
     if (isAnimating) return;
     setIsAnimating(true);
-    setCurrentIndex((prev) => (prev === 0 ? testimonials.length - 1 : prev - 1));
+    setCurrentIndex((prev) =>
+      prev === 0 ? testimonials.length - 1 : prev - 1,
+    );
     setTimeout(() => setIsAnimating(false), 350);
   }, [isAnimating]);
 
@@ -141,7 +143,8 @@ export default function Testimonial() {
             Hear from our clients
           </h2>
           <p className="text-[14px] sm:text-[15px] text-[#52525b] font-normal tracking-[-0.01em] max-w-[480px] leading-[1.6]">
-            Hear from our happy clients about their experience working with us and the quality of our craftsmanship.
+            Hear from our happy clients about their experience working with us
+            and the quality of our craftsmanship.
           </p>
         </div>
 
@@ -248,4 +251,3 @@ export default function Testimonial() {
     </section>
   );
 }
-

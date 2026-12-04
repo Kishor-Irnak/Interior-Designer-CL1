@@ -40,7 +40,9 @@ export default function Footer() {
             Let’s build something timeless
           </h2>
           <p className="text-[14px] sm:text-[15px] text-[#52525b] font-normal tracking-[-0.01em] max-w-[540px] mt-2 leading-[1.6]">
-            From turnkey corporate interior contracts to bespoke residential sanctuaries, our team delivers world-class craftsmanship across India.
+            From turnkey corporate interior contracts to bespoke residential
+            sanctuaries, our team delivers world-class craftsmanship across
+            India.
           </p>
         </div>
 
@@ -66,35 +68,49 @@ export default function Footer() {
             </div>
 
             <p className="text-[#52525b] text-[13px] sm:text-[13.5px] leading-[1.65] font-normal mb-6 max-w-[360px]">
-              Delivering inspired spaces through General Contracting, Corporate Interior fit-outs, and Bespoke Design-Build executions.
+              Delivering inspired spaces through General Contracting, Corporate
+              Interior fit-outs, and Bespoke Design-Build executions.
             </p>
 
             {/* Direct Contact Details */}
             <div className="space-y-3 text-[13px] text-[#52525b] font-normal">
-              <div className="flex items-start gap-2.5">
+              <a
+                href="https://maps.app.goo.gl/BRSTEaeS4xks4tYP9"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-2.5 hover:text-[#111111] transition-colors"
+              >
                 <MapPin className="w-4 h-4 text-[#8c7a6b] shrink-0 mt-0.5" />
                 <span>
-                  Studio 402, Signature Towers, BKC, Mumbai, Maharashtra 400051
+                  411045, Signature Towers, Dhamu Project Solutions, Pune,
+                  Maharashtra 400051
                 </span>
-              </div>
+              </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#8c7a6b] shrink-0" />
-                <a
-                  href="tel:+919876543210"
-                  className="hover:text-[#111111] transition-colors"
-                >
-                  +91 98765 43210 / +1 (800) 456-7890
-                </a>
+                <div className="flex flex-wrap items-center gap-x-1">
+                  <a
+                    href="tel:+919876543210"
+                    className="hover:text-[#111111] transition-colors"
+                  >
+                    +91 98765 43210
+                  </a>
+                  <span>/</span>
+                  <a
+                    href="tel:+18004567890"
+                    className="hover:text-[#111111] transition-colors"
+                  >
+                    +1 (800) 456-7890
+                  </a>
+                </div>
               </div>
-              <div className="flex items-center gap-2.5">
+              <a
+                href="mailto:info@dhamuprojects.com"
+                className="flex items-center gap-2.5 hover:text-[#111111] transition-colors w-fit"
+              >
                 <Mail className="w-4 h-4 text-[#8c7a6b] shrink-0" />
-                <a
-                  href="mailto:info@dhamuprojects.com"
-                  className="hover:text-[#111111] transition-colors"
-                >
-                  info@dhamuprojects.com
-                </a>
-              </div>
+                <span>info@dhamuprojects.com</span>
+              </a>
             </div>
           </div>
 
@@ -135,7 +151,7 @@ export default function Footer() {
                 [ LOCATION ]
               </h4>
               <a
-                href="https://maps.google.com/?q=Bandra+Kurla+Complex+Mumbai"
+                href="https://maps.app.goo.gl/BRSTEaeS4xks4tYP9"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[11px] text-[#8c7a6b] hover:text-[#111111] flex items-center gap-1 font-mono tracking-wider font-semibold transition-colors"
@@ -148,7 +164,7 @@ export default function Footer() {
             {/* Small Google Maps Iframe */}
             <div className="relative rounded-2xl overflow-hidden border border-black/8 shadow-[0_4px_16px_rgba(0,0,0,0.03)] bg-[#fcfbf9] mb-4">
               <iframe
-                src="https://maps.google.com/maps?q=Bandra%20Kurla%20Complex,%20Mumbai,%20Maharashtra&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                src="https://maps.google.com/maps?q=Dhamu%20Project%20Solutions,%2018.5682084,73.7469382&t=&z=16&ie=UTF8&iwloc=&output=embed"
                 width="100%"
                 height="120"
                 style={{ border: 0 }}
@@ -159,8 +175,12 @@ export default function Footer() {
                 className="w-full h-[120px] contrast-[1.05]"
               />
               <div className="p-2.5 bg-white border-t border-black/5 flex items-center justify-between text-[11px] text-[#52525b]">
-                <span className="truncate font-medium">BKC, Mumbai • Studio 402</span>
-                <span className="text-[#8c7a6b] shrink-0 font-mono text-[10px] font-semibold">Head Office</span>
+                <span className="truncate font-medium">
+                  Dhamu Project Solutions, Pune • 411045
+                </span>
+                <span className="text-[#8c7a6b] shrink-0 font-mono text-[10px] font-semibold">
+                  Head Office
+                </span>
               </div>
             </div>
 
@@ -217,7 +237,8 @@ export default function Footer() {
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[12.5px] text-[#71717a]">
           <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-6 text-center sm:text-left">
             <span>
-              © {new Date().getFullYear()} Dhamu Project Solution. All rights reserved.
+              © {new Date().getFullYear()} Dhamu Project Solution. All rights
+              reserved.
             </span>
             <div className="flex items-center gap-4 text-[#71717a] text-[11.5px]">
               <a href="#" className="hover:text-[#111111] transition-colors">
