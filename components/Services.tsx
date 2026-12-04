@@ -8,8 +8,8 @@ const servicesData = [
     title: "Kitchens",
     description:
       "At Refit, we design and build stunning kitchens tailored to your style and needs. Whether you're after a sleek modern space or a classic, timeless look, our expert team delivers high-quality craftsmanship, functionality, and attention to detail to create the heart of your home.",
-    image:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375743/006_Assets_11501_PM_5.mp4",
     alt: "Rustic modern kitchen interior with warm tones and marble counters",
     icon: (
       <svg
@@ -34,8 +34,8 @@ const servicesData = [
     title: "Loft Conversions",
     description:
       "Unlock the hidden potential of your home by transforming your unused loft into a beautiful, functional living space.",
-    image:
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375738/003_Assets_11501_PM_2.mp4",
     alt: "Bright modern loft conversion with skylights and stylish wooden beams",
     icon: (
       <svg
@@ -59,8 +59,8 @@ const servicesData = [
     title: "Bathrooms",
     description:
       "Create your perfect sanctuary with our bespoke bathroom design and installation services.",
-    image:
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375737/004_Assets_11501_PM_3.mp4",
     alt: "Bespoke luxury bathroom with freestanding bathtub and elegant tiles",
     icon: (
       <svg
@@ -86,8 +86,8 @@ const servicesData = [
     title: "Extensions",
     description:
       "Expand your living space seamlessly with our expert home extension services.",
-    image:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375733/009_Assets_11501_PM.mp4",
     alt: "Contemporary home extension with open-plan floor-to-ceiling glass doors",
     icon: (
       <svg
@@ -111,8 +111,8 @@ const servicesData = [
     title: "Restorations",
     description:
       "Breathe new life into your property with our careful and precise restoration craftsmanship.",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375731/008_Assets_11501_PM_7.mp4",
     alt: "Beautiful property restoration blending period features with modern design",
     icon: (
       <svg
@@ -137,8 +137,8 @@ const servicesData = [
     title: "External Works",
     description:
       "Enhance your home's curb appeal with our comprehensive external improvement services.",
-    image:
-      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375730/005_Assets_11501_PM_4.mp4",
     alt: "High-end exterior architecture and landscaping design",
     icon: (
       <svg
@@ -189,17 +189,22 @@ export default function Services() {
 
         {/* --- Content Layout --- */}
         <div className="flex flex-col-reverse lg:flex-row gap-12 lg:gap-16 items-start">
-          {/* Left Column: Dynamic Image */}
+          {/* Left Column: Dynamic Video */}
           <div className="w-full lg:w-[48%] relative">
             <div className="w-full aspect-[4/3] sm:aspect-[4/5] lg:aspect-[4.5/5] overflow-hidden rounded-[20px] lg:rounded-[24px] bg-[#f4f4f5] group shadow-sm relative">
               {servicesData.map((service, index) => {
                 const isActive = selectedIndex === index;
                 return (
-                  <img
+                  <video
                     key={service.title}
-                    src={service.image}
-                    alt={service.alt}
-                    className={`w-full h-full object-cover object-center transition-all duration-500 ease-in-out absolute inset-0 ${
+                    src={service.video}
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    preload="metadata"
+                    aria-label={service.alt}
+                    className={`w-full h-full object-cover object-center transition-all duration-500 ease-in-out absolute inset-0 pointer-events-none ${
                       isActive ? "opacity-100 scale-100" : "opacity-0 scale-105"
                     }`}
                   />

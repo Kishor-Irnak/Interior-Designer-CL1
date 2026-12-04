@@ -3,22 +3,22 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { smoothScrollTo } from "@/lib/lenis";
 
-const heroImages = [
+const heroVideos = [
   {
     id: "01",
-    src: "/hero1.jpg",
+    src: "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375743/006_Assets_11501_PM_5.mp4",
     alt: "Modern architectural sanctuary with refined materials",
     caption: "Architectural Sanctuary",
   },
   {
     id: "02",
-    src: "/hero2.jpg",
+    src: "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375738/003_Assets_11501_PM_2.mp4",
     alt: "Luxury interior living space illuminated by warm light",
     caption: "Interior Elegance",
   },
   {
     id: "03",
-    src: "/hero3.jpg",
+    src: "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375737/004_Assets_11501_PM_3.mp4",
     alt: "Minimalist spatial composition with natural textures",
     caption: "Spatial Harmony",
   },
@@ -31,14 +31,14 @@ export default function Hero() {
   const nextSlide = useCallback(() => {
     setCurrentIndex((prev) => {
       setPrevIndex(prev);
-      return (prev + 1) % heroImages.length;
+      return (prev + 1) % heroVideos.length;
     });
   }, []);
 
   const prevSlide = useCallback(() => {
     setCurrentIndex((prev) => {
       setPrevIndex(prev);
-      return prev === 0 ? heroImages.length - 1 : prev - 1;
+      return prev === 0 ? heroVideos.length - 1 : prev - 1;
     });
   }, []);
 
@@ -66,9 +66,9 @@ export default function Hero() {
       id="home"
       className="relative w-full h-[100dvh] min-h-[600px] overflow-hidden font-sans bg-[#121212] select-none"
     >
-      {/* Background Image Carousel with Seamless Crossfade */}
+      {/* Background Video Carousel with Seamless Crossfade */}
       <div className="absolute inset-0 w-full h-full">
-        {heroImages.map((image, index) => {
+        {heroVideos.map((video, index) => {
           const isActive = index === currentIndex;
           const isPrev = index === prevIndex;
 
@@ -82,14 +82,18 @@ export default function Hero() {
 
           return (
             <div
-              key={image.id}
+              key={video.id}
               className={`absolute inset-0 w-full h-full ${layerClass}`}
             >
-              <img
-                src={image.src}
-                alt={image.alt}
-                loading="eager"
-                className="w-full h-full object-cover object-center"
+              <video
+                src={video.src}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                aria-label={video.alt}
+                className="w-full h-full object-cover object-center pointer-events-none"
               />
             </div>
           );
@@ -161,7 +165,7 @@ export default function Hero() {
               |
             </span>
             <span className="text-white text-[11px] tracking-wider font-medium">
-              {heroImages[currentIndex].caption}
+              {heroVideos[currentIndex].caption}
             </span>
           </div>
 
@@ -169,11 +173,11 @@ export default function Hero() {
           <div className="flex items-center gap-6">
             {/* Slide Numbers & Progress Bar */}
             <div className="flex items-center gap-3">
-              {heroImages.map((img, index) => {
+              {heroVideos.map((vid, index) => {
                 const isActive = index === currentIndex;
                 return (
                   <button
-                    key={img.id}
+                    key={vid.id}
                     onClick={() => goToSlide(index)}
                     className="flex flex-col items-center gap-1 group py-2 cursor-pointer"
                     aria-label={`Go to slide ${index + 1}`}
@@ -186,7 +190,7 @@ export default function Hero() {
                             : "text-white/50 group-hover:text-white"
                         }`}
                       >
-                        {img.id}
+                        {vid.id}
                       </span>
                     </div>
 

@@ -6,35 +6,38 @@ const works = [
   {
     id: "01",
     title: "Architectural Sanctuary",
-    image: "/hero1.jpg",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375733/009_Assets_11501_PM.mp4",
   },
   {
     id: "02",
     title: "Interior Elegance",
-    image: "/hero2.jpg",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375731/008_Assets_11501_PM_7.mp4",
   },
   {
     id: "03",
     title: "Spatial Harmony",
-    image: "/hero3.jpg",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375730/005_Assets_11501_PM_4.mp4",
   },
   {
     id: "04",
     title: "Bespoke Kitchen Suite",
-    image:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375727/002_Assets_11501_PM_1.mp4",
   },
   {
     id: "05",
     title: "Modern Penthouse Villa",
-    image:
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375727/007_Assets_11501_PM_6.mp4",
   },
   {
     id: "06",
     title: "Zen Living Lounge",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+    video:
+      "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375743/006_Assets_11501_PM_5.mp4",
   },
 ];
 
@@ -62,12 +65,16 @@ export default function OurWork() {
               key={work.id}
               className={`framer-reveal framer-reveal-stagger-${(idx % 3) + 1} group relative h-[260px] sm:h-[340px] md:h-[380px] lg:h-[400px] rounded-xl sm:rounded-2xl overflow-hidden bg-white border border-black/10 transition-all duration-300 hover:border-black/25 hover:shadow-2xl active:scale-[0.98] cursor-pointer`}
             >
-              {/* Image */}
-              <img
-                src={work.image}
-                alt={work.title}
-                loading="lazy"
-                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+              {/* Video */}
+              <video
+                src={work.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="metadata"
+                aria-label={work.title}
+                className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
               />
 
               {/* High contrast gradient overlay for legibility */}
