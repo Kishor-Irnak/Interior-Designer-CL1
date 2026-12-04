@@ -7,18 +7,21 @@ const heroVideos = [
   {
     id: "01",
     src: "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375743/006_Assets_11501_PM_5.mp4",
+    image: "/hero1.jpg",
     alt: "Modern architectural sanctuary with refined materials",
     caption: "Architectural Sanctuary",
   },
   {
     id: "02",
     src: "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375738/003_Assets_11501_PM_2.mp4",
+    image: "/hero2.jpg",
     alt: "Luxury interior living space illuminated by warm light",
     caption: "Interior Elegance",
   },
   {
     id: "03",
     src: "https://res.cloudinary.com/jryvzsx4/video/upload/v1796375737/004_Assets_11501_PM_3.mp4",
+    image: "/hero3.jpg",
     alt: "Minimalist spatial composition with natural textures",
     caption: "Spatial Harmony",
   },
@@ -93,7 +96,13 @@ export default function Hero() {
                 playsInline
                 preload="auto"
                 aria-label={video.alt}
-                className="w-full h-full object-cover object-center pointer-events-none"
+                className="w-full h-full object-cover object-center pointer-events-none lg:hidden"
+              />
+              <img
+                src={video.image}
+                alt={video.alt}
+                loading="eager"
+                className="hidden lg:block w-full h-full object-cover object-center pointer-events-none"
               />
             </div>
           );
