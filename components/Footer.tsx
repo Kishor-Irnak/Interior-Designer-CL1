@@ -68,8 +68,9 @@ export default function Footer() {
             </div>
 
             <p className="text-[#52525b] text-[13px] sm:text-[13.5px] leading-[1.65] font-normal mb-6 max-w-[360px]">
-              Delivering inspired spaces through General Contracting, Corporate
-              Interior fit-outs, and Bespoke Design-Build executions.
+              Pune-based interior design, custom furniture, and project
+              execution firm handling residential, commercial, and turnkey
+              spaces.
             </p>
 
             {/* Direct Contact Details */}
@@ -82,35 +83,38 @@ export default function Footer() {
               >
                 <MapPin className="w-4 h-4 text-[#8c7a6b] shrink-0 mt-0.5" />
                 <span>
-                  411045, Signature Towers, Dhamu Project Solutions, Pune,
-                  Maharashtra 400051
+                  Sr. No. 50/10/1 (HP9W+CR8), Nande – Balewadi Rd, Mahalunge,
+                  Taluka Mulshi, Pune, Maharashtra 411045
                 </span>
               </a>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#8c7a6b] shrink-0" />
                 <div className="flex flex-wrap items-center gap-x-1">
                   <a
-                    href="tel:+919876543210"
+                    href="tel:+917069467771"
                     className="hover:text-[#111111] transition-colors"
                   >
-                    +91 98765 43210
+                    +91 70694 67771
                   </a>
                   <span>/</span>
                   <a
-                    href="tel:+18004567890"
+                    href="tel:+917948549550"
                     className="hover:text-[#111111] transition-colors"
                   >
-                    +1 (800) 456-7890
+                    +91 79485 49550
                   </a>
                 </div>
               </div>
               <a
-                href="mailto:info@dhamuprojects.com"
+                href="mailto:dhamuprojectsolutions@gmail.com"
                 className="flex items-center gap-2.5 hover:text-[#111111] transition-colors w-fit"
               >
                 <Mail className="w-4 h-4 text-[#8c7a6b] shrink-0" />
-                <span>info@dhamuprojects.com</span>
+                <span>dhamuprojectsolutions@gmail.com</span>
               </a>
+              <div className="text-[12px] text-[#71717a] pt-0.5">
+                Mon–Sun: 10:00 AM – 8:00 PM · Contact: Radheshyam Suthar
+              </div>
             </div>
           </div>
 
