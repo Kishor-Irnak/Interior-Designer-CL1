@@ -113,28 +113,27 @@ export default function About() {
           {/* Right Column: Paragraph Content & Read More */}
           <div className="lg:col-span-7 space-y-6 lg:pt-4">
             <p className="text-[16px] sm:text-[18px] leading-[1.7] text-[#3f3f46] font-normal">
-              We are a leading Corporate Interior fit out firm with over 30
-              years of experience. We specialize in General contracting,
-              Interior contracts &amp; Design-Build engagements. We have minimum
-              dependency on external resources as our in-house design and
-              execution capabilities put us in a unique position to provide
-              seamless experience to our clients.
+              At Dhamu Project Solutions, we design and build spaces that feel
+              right from the moment you step in. Based in Pune, our team handles
+              everything from residential interiors and custom furniture to
+              commercial workspaces and turnkey executions — all under one roof.
             </p>
 
             <p className="text-[15px] sm:text-[17px] leading-[1.7] text-[#71717a] font-normal">
-              We have a Pan-India footprint, serving our clients at multiple
-              locations. While we execute select Projects across India, we have
-              sharp focus on our core strengths — North and South India — where
-              our presence is strongest and our relationships run deep.
+              Because we manage design, carpentry, and site execution in-house,
+              you don&apos;t have to chase multiple contractors. Whether it&apos;s
+              a modular kitchen, bespoke wardrobes, or a complete office fit-out,
+              we focus on honest materials, clean finishes, and timelines we
+              actually keep.
             </p>
 
             {isExpanded && (
               <div className="pt-4 text-[15px] sm:text-[16px] leading-[1.7] text-[#52525b] border-t border-zinc-200/80 animate-fadeIn space-y-4">
                 <p>
-                  With complete end-to-end management, state-of-the-art in-house
-                  capabilities, and dedicated project leaders, we ensure every
-                  corporate project is delivered on schedule with international
-                  quality standards.
+                  Led by Radheshyam Suthar, we work closely with homeowners,
+                  retailers, and businesses across Mahalunge, Pashan, and Pune
+                  to turn rough layouts into practical, lasting spaces — with
+                  transparent pricing and personal attention at every stage.
                 </p>
               </div>
             )}

@@ -7,6 +7,7 @@ import About from "@/components/About";
 import Spotlight from "@/components/Spotlight";
 import Testimonial from "@/components/Testimonial";
 import Footer from "@/components/Footer";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export default function Home() {
   return (
@@ -20,6 +21,7 @@ export default function Home() {
         <Spotlight />
         <Testimonial />
         <Footer />
+        <WhatsAppFloat />
       </main>
     </SmoothScroll>
   );

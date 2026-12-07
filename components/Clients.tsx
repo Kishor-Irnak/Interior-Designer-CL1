@@ -5,39 +5,39 @@ import React from "react";
 const clients = [
   {
     id: "01",
+    name: "Client 01",
+    tagline: "Trusted Partner",
+    logo: "/real-1.png",
+  },
+  {
+    id: "02",
+    name: "Client 02",
+    tagline: "Trusted Partner",
+    logo: "/real-2.png",
+  },
+  {
+    id: "03",
+    name: "Client 03",
+    tagline: "Trusted Partner",
+    logo: "/real-3.png",
+  },
+  {
+    id: "04",
+    name: "Client 04",
+    tagline: "Trusted Partner",
+    logo: "/real-4.png",
+  },
+  {
+    id: "05",
     name: "ALPHA CREST",
     tagline: "Building Tomorrow",
     logo: "/logo-demo-1.png",
   },
   {
-    id: "02",
+    id: "06",
     name: "APEX STRUCTURES",
     tagline: "Stronger Spaces",
     logo: "/logo-demo-2.png",
-  },
-  {
-    id: "03",
-    name: "VERDANT LIVING",
-    tagline: "Design For Life",
-    logo: "/logo-demo-3.png",
-  },
-  {
-    id: "04",
-    name: "ATELIER LUXE",
-    tagline: "Crafting Spaces",
-    logo: "/logo-demo-4.png",
-  },
-  {
-    id: "05",
-    name: "NEXORA STUDIO",
-    tagline: "Ideas In Structure",
-    logo: "/logo-demo-5.png",
-  },
-  {
-    id: "06",
-    name: "CROWN BUILDS",
-    tagline: "Quality. Value. Trust.",
-    logo: "/logo-demo-6.png",
   },
 ];
 

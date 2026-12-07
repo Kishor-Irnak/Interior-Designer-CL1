@@ -53,7 +53,7 @@ export default function Footer() {
             {/* Logo & Brand Header */}
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/Dhamu PS - logo.png"
+                src="/Dhamu PS - logo black.png"
                 alt="Dhamu Project Solution Logo"
                 className="h-10 sm:h-11 w-auto object-contain shrink-0"
               />
@@ -198,7 +198,7 @@ export default function Footer() {
                   {
                     icon: <Instagram className="w-4 h-4" />,
                     label: "Instagram",
-                    href: "https://instagram.com",
+                    href: "https://www.instagram.com/dhamuprojectsolutions/",
                   },
                   {
                     icon: <Linkedin className="w-4 h-4" />,

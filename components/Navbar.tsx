@@ -5,11 +5,36 @@ import { smoothScrollTo } from "@/lib/lenis";
 
 const navLinks = [
   { id: "home", label: "Home", number: "01", desc: "Back to top overview" },
-  { id: "projects", label: "Projects", number: "02", desc: "Showcase of our finest delivered craftsmanship" },
-  { id: "clients", label: "Our Clients", number: "03", desc: "Trusted by industry leaders & partners" },
-  { id: "about", label: "About Us", number: "04", desc: "Our story, vision & architectural philosophy" },
-  { id: "testimonials", label: "Testimonials", number: "05", desc: "What our clients say about Dhamu" },
-  { id: "contact", label: "Contact", number: "06", desc: "Get in touch for bespoke project consultations" },
+  {
+    id: "projects",
+    label: "Projects",
+    number: "02",
+    desc: "Showcase of our finest delivered craftsmanship",
+  },
+  {
+    id: "clients",
+    label: "Our Clients",
+    number: "03",
+    desc: "Trusted by industry leaders & partners",
+  },
+  {
+    id: "about",
+    label: "About Us",
+    number: "04",
+    desc: "Our story, vision & architectural philosophy",
+  },
+  {
+    id: "testimonials",
+    label: "Testimonials",
+    number: "05",
+    desc: "What our clients say about Dhamu",
+  },
+  {
+    id: "contact",
+    label: "Contact",
+    number: "06",
+    desc: "Get in touch for bespoke project consultations",
+  },
 ];
 
 export default function Navbar() {
@@ -28,7 +53,14 @@ export default function Navbar() {
       }
 
       // Track active section based on scroll position
-      const sectionIds = ["home", "projects", "clients", "about", "testimonials", "contact"];
+      const sectionIds = [
+        "home",
+        "projects",
+        "clients",
+        "about",
+        "testimonials",
+        "contact",
+      ];
       const scrollPosition = window.scrollY + 200;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -119,7 +151,9 @@ export default function Navbar() {
               const isActive = activeSection === link.id;
               return (
                 <React.Fragment key={link.id}>
-                  {idx > 0 && <span className="text-white/30 text-[11px]">,</span>}
+                  {idx > 0 && (
+                    <span className="text-white/30 text-[11px]">,</span>
+                  )}
                   <button
                     onClick={() => scrollToSection(link.id)}
                     className={`relative py-1 cursor-pointer transition-all duration-200 group focus:outline-none ${
